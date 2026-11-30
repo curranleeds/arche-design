@@ -8,7 +8,7 @@ This README tells how Arche came to be, what has been decided, and what is still
 
 ## How Arche came to be
 
-**October 2026: a brand becomes a system.** I built my personal brand and portfolio site on a small design system: a Figma file with variables for color, spacing and role tokens, 45 text styles, and a set of components. The site's CSS is generated from that Figma file, so the design and the code share one source.
+**October 2026: a brand becomes a system.** I built my personal brand and portfolio site on a small design system: a Figma file with variables for color, spacing and role tokens, 45 text styles, and a set of components. The token values in the site's CSS come from that Figma file. From here on, new components, layouts and color use start in code, and the Figma file follows.
 
 Once it worked for the portfolio, I saw it could do more than one job. I built it toward the standards regulated healthcare work asks for (WCAG 2.2 AA, visible focus, clear states, dark mode), and the Accessibility page says what has and has not been tested. A system like that is useful beyond a portfolio. The first step was to document it in public, so this site came first. It doubles as a portfolio piece and as a demo of how I think about systems.
 
@@ -24,24 +24,24 @@ The mode name "Ethos" was chosen over "Arche" for the Greek mode, because "Ethos
 |---|---|
 | System name | Arche Design System (pronounced AR-kee) |
 | Repo and npm package name | `arche-design` |
-| Source of truth | The Figma file "Arche Design System": tokens, text styles and components |
+| Source of truth | Tokens and text styles: the Figma file "Arche Design System". Components, layouts and how colors are applied: the code in this repo, with Figma following. |
+| How a change is recorded | Each component, layout or color change gets a CHANGELOG line and a docs-site entry. The Figma file is updated afterward from a running list. |
 | Modes | Canon (`canon`, default), Klarheit (`klarheit`, Swiss), Nøktern (`noktern`, Norwegian), Omtanke (`omtanke`, Swedish), Ethos (`ethos`, Greek) |
 | What a mode changes | Only the semantic color roles. Primitives, type, spacing, grid, corner radius, motion and component structure are the same in every mode. |
 | What a mode never changes | Status colors: Alert/Error, Success and Warning |
 | How components read color | From semantic roles, never from color primitives |
 | Code names | Plain ASCII in code, file names, CSS and token paths. Display names can keep the ø. |
-| Hosting | A free Cloudflare Workers address first, with no custom domain yet |
+| Hosting | Cloudflare Workers static assets, at https://arche.curranleeds.com |
 | Search engines | The site asks not to be indexed (`noindex`) until it is ready |
 | Variable prefix | Every CSS variable starts with `--arche-` (for example `--arche-greece-blue-500`). This protects against name collisions when Arche sits next to other stylesheets. `npm run check` enforces it. |
 | Norway Red | The logo, plus one device per mode that uses it: Canon's end mark and Nøktern's Cross. Never on text, controls, validation or cards. |
+| License | MIT, in `LICENSE`. The fonts keep their own license: Archivo and Work Sans are under the SIL Open Font License 1.1. Each license text is in `src/assets/fonts/` (`Archivo-OFL.txt` and `WorkSans-OFL.txt`). |
 
 **Runtime hooks.** Arche exposes a few runtime hooks: `--arche-site-nav-offset`, `--arche-lb-max` and `--arche-lb-ratio`. A host site sets them with JavaScript. If it does not, the CSS fallbacks apply.
 
 ## Still open
 
 - **Mode colors.** The color primitives so far are Greece Blue `#014488`, Sweden Blue `#005293`, Norway Blue `#003698`, Sweden Yellow `#FFCD00`, Norway Red `#D21034`, Swiss Red `#FF0000` on screen and in digital (also the Alert/Error color) and `#DA291C` in print, black and white. The five modes are built into the tokens as of release 0.3.0.
-- **License.** Not chosen yet. Until one is added, the code is visible but not licensed for reuse. The fonts keep their own license (SIL Open Font License).
-- **Domain.** Not bought yet.
 
 ## Where modes fit
 
@@ -100,7 +100,7 @@ npm start
 
 ## Publish with Cloudflare
 
-The site is served by Cloudflare as a Workers project with static assets. It builds from this repo each time you push to `main`. The live address is https://arche-design.curranleeds.workers.dev.
+The site is served by Cloudflare as a Workers project with static assets. It builds from this repo each time you push to `main`. The live address is https://arche.curranleeds.com.
 
 - Build command: `npm run build`
 - Output folder: `_site`, set in `wrangler.jsonc` (`assets.directory`)

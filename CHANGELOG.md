@@ -10,6 +10,19 @@ Arche uses three numbers: major.minor.patch, for example 0.2.1.
 - **Minor (0.3.0):** new tokens or components, or a changed token value (a visible change).
 - **While Arche is below 1.0:** a removed or renamed token, or a markup change a site must make, also bumps the minor version, and the changelog entry must say "Breaking:".
 
+## 0.10.4
+
+Fixed
+- Canonical links: every page that has one now names https://arche.curranleeds.com as its address (`url` in `src/_data/site.js`). They named the free workers.dev address before. The six preview pages have no canonical tag, as before.
+
+Changed
+- License: the README now has a License row. The code is MIT (`LICENSE`), and the fonts keep their own license, the SIL Open Font License 1.1, with each text in `src/assets/fonts/`. `package.json` now has `"license": "MIT"`.
+- README: the Hosting row and the live address name arche.curranleeds.com, and the "not chosen yet" License and Domain items are gone from "Still open".
+- Process: components, layouts and color use are now built in code first and the Figma file follows; token values still start in Figma; CLAUDE.md and README now say so.
+- CLAUDE.md: wording updated.
+- Docs: the overview's "How it is built" now says the token values live in Figma and adds a paragraph on how Arche is kept in two places, and the CTA band page says its styles (`.docs-next`) live in `docs.css`, not in the files a site copies.
+- No token value, CSS or component changed.
+
 ## 0.10.3
 
 Fixed

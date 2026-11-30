@@ -70,8 +70,9 @@ description: "Documentation for the Arche Design System: the tokens, type, color
 
 <section aria-labelledby="built-h">
   <h2 id="built-h" class="type-h2">How it is built</h2>
-  <p>The source of truth is a Figma file with three variable collections: Primitives (raw colors), Spacing, and Tokens (role names that point at a primitive, with five color modes, each in Light and Dark). A script turns an export of those variables into <code>tokens.css</code>. Components are plain HTML and CSS that read only from that file.</p>
+  <p>The token values live in a Figma file with three variable collections: Primitives (raw colors), Spacing, and Tokens (role names that point at a primitive, with five color modes, each in Light and Dark). A script turns an export of those variables into <code>tokens.css</code>. Components are plain HTML and CSS that read only from that file.</p>
   <p>Nothing here needs a framework to use. Copy the HTML from any component page, include the three stylesheets, and it works.</p>
+  <p>I keep Arche in two places. The token values (colors, spacing, type) start in the Figma file and reach the code through an export. Components, layouts and color use start in the code, and the Figma file follows. Every change to a component, layout or color use gets a line in the changelog and an entry in these docs, and I add it to a running list so the Figma file can catch up.</p>
 </section>
 
 <section aria-labelledby="status-h">

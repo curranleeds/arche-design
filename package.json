@@ -1,8 +1,9 @@
 {
   "name": "arche-design",
-  "version": "0.10.3",
+  "version": "0.10.4",
   "description": "Documentation site for the Arche Design System: tokens, type, color, and core components.",
   "private": false,
+  "license": "MIT",
   "scripts": {
     "start": "eleventy --serve",
     "check": "node scripts/check-vars.mjs",
