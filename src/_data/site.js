@@ -1,10 +1,10 @@
 module.exports = {
   name: "Arche Design System",
   short: "Arche",
-  // Free Cloudflare Workers address. Change when a custom domain is added.
-  url: "https://arche-design.curranleeds.workers.dev",
+  // The live address, on Cloudflare. Canonical links are built from it.
+  url: "https://arche.curranleeds.com",
   author: "Curran Leeds",
   portfolio: "https://curranleeds.com",
-  version: "0.10.3",
+  version: "0.10.4",
   updated: "November 2026",
 };
