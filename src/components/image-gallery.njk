@@ -4,15 +4,16 @@ eyebrow: "Components"
 lead: "The images in a case study section: one big image, then the small ones in a grid or a swipe strip."
 permalink: /components/image-gallery/
 ---
+{% from "components.njk" import lightbox %}
 <section aria-labelledby="demo-h">
   <h2 id="demo-h" class="type-h2">Image gallery</h2>
-  <p>A gallery sits under the text of a <a href="/components/section-split/">section split</a>. It holds up to five <a href="/components/image-tile/">image tiles</a>: one big tile and up to four small ones. The big tile and the small ones are one set, counted together. From 1024px up the small tiles are a grid. Below 1024px they are a swipe strip with a counter. The tiles below are placeholders. The strip scrolls when your screen is narrow.</p>
+  <p>A gallery sits under the text of a <a href="/components/section-split/">section split</a>. It is the older layout: a section split now shows its pictures beside the text, as an <a href="/components/image-carousel/">image carousel</a> or a single image. It holds up to five <a href="/components/image-tile/">image tiles</a>: one big tile and up to four small ones. The big tile and the small ones are one set, counted together. From 1024px up the small tiles are a grid. Below 1024px they are a swipe strip with a counter. The tiles below are placeholders. The strip scrolls when your screen is narrow.</p>
   {% demo "Image gallery with one big tile and three small tiles", "block" %}
   <div class="cs-split" style="padding-block:0">
     <div class="cs-gallery">
       <div class="cs-gallery__big">
         <figure class="cs-tile">
-          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Big image caption">
+          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Big image caption" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Big image caption">
             <div class="placeholder-image"><p class="type-small">Big image</p></div>
             <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
           </button></div>
@@ -24,21 +25,21 @@ permalink: /components/image-gallery/
         <div class="cs-strip__viewport">
           <ul class="cs-strip__track" role="list">
             <li><figure class="cs-tile">
-              <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Small image one">
+              <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Small image one" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Small image one">
                 <div class="placeholder-image"><p class="type-small">Small image</p></div>
                 <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
               </button></div>
               <figcaption class="cs-tile__caption type-small">Small image one.</figcaption>
             </figure></li>
             <li><figure class="cs-tile">
-              <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Small image two">
+              <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Small image two" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Small image two">
                 <div class="placeholder-image"><p class="type-small">Small image</p></div>
                 <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
               </button></div>
               <figcaption class="cs-tile__caption type-small">Small image two.</figcaption>
             </figure></li>
             <li><figure class="cs-tile">
-              <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Small image three">
+              <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Small image three" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Small image three">
                 <div class="placeholder-image"><p class="type-small">Small image</p></div>
                 <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
               </button></div>
@@ -86,3 +87,5 @@ permalink: /components/image-gallery/
     <li>The script that updates the counter and the status line lives in the portfolio. It is not part of Arche yet.</li>
   </ul>
 </section>
+{{ lightbox() }}
+<script src="/assets/js/lightbox.js" defer></script>

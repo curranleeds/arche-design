@@ -59,7 +59,7 @@ Documentation for the Arche Design System: foundations, color for each mode, and
 
 ## How a site updates Arche
 
-A site that uses Arche records which Arche version it uses. It copies the files listed in `arche.manifest.json` (the CSS, fonts, icons, `theme.js` and the shared templates), each with a SHA-256 hash (a fingerprint of the file's contents). The site then checks its copies against those hashes, so it knows when a file has changed or drifted. `npm run manifest` rebuilds the manifest here, and `npm run build` does it for you.
+A site that uses Arche records which Arche version it uses. It copies the files listed in `arche.manifest.json` (the CSS, fonts, icons, `theme.js`, `carousel.js`, `lightbox.js` and the shared templates), each with a SHA-256 hash (a fingerprint of the file's contents). The site then checks its copies against those hashes, so it knows when a file has changed or drifted. `npm run manifest` rebuilds the manifest here, and `npm run build` does it for you.
 
 ## How it was made
 

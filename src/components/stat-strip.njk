@@ -21,6 +21,13 @@ permalink: /components/stat-strip/
   </section>
   {% enddemo %}
 </section>
+<section aria-labelledby="optional-h">
+  <h2 id="optional-h" class="type-h2">Turning it on or off</h2>
+  <p>The strip is optional. A case study that already states its numbers in the Outcome can open without it, so they are not said twice. The <code>statStrip</code> macro in <code>components.njk</code> has a <code>show</code> setting. Pass <code>false</code> and it prints nothing. Nothing else on the page depends on it.</p>
+  <p>To switch it for each page, pass a page setting. Here the strip shows only on a page with <code>showTopStats: true</code> in its front matter.</p>
+{% raw %}  <pre class="demo__code" style="padding:16px;overflow-x:auto;background:var(--arche-surface-brand-primary-subtle)" tabindex="0"><code>{% from "components.njk" import statStrip %}
+{{ statStrip(study.stats, show=showTopStats) }}</code></pre>
+{% endraw %}</section>
 <section aria-labelledby="use-h">
   <h2 id="use-h" class="type-h2">Using the stat strip</h2>
   <div class="rules">

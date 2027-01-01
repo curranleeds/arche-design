@@ -48,3 +48,47 @@ button type-button button--{{ type }}{% if onBrand %} button--on-brand{% endif %
   <p class="field__error" id="{{ id }}-error"{% if not error %} hidden{% endif %}{% if errorMessage %} data-error-message="{{ errorMessage }}"{% endif %}>{% icon "priority_high" %}<span class="field__error-text">{{ error }}</span></p>
 </div>
 {% endmacro %}
+
+{# The image viewer: one <dialog> for the whole page, filled by assets/js/lightbox.js. #}
+{% macro lightbox() %}
+<dialog class="cs-lightbox" aria-label="Image viewer" data-lightbox>
+  {{ button("Close", type="secondary", onBrand=true, icon="close", iconPosition="only", ariaLabel="Close image viewer", extraClass="cs-lightbox__close", attrs="data-lightbox-close") }}
+  <div class="cs-lightbox__stage" data-lightbox-stage>
+    <figure class="cs-lightbox__figure">
+      <div class="cs-lightbox__media" data-lightbox-media></div>
+      {#- The pause and play icons for the viewer's own pause button (copied by lightbox.js). -#}
+      <template data-motion-icons><span class="cs-motion__pause">{% icon "pause" %}</span><span class="cs-motion__play">{% icon "play_arrow" %}</span></template>
+      <figcaption class="cs-lightbox__caption type-small" data-lightbox-caption></figcaption>
+      <p class="visually-hidden" data-lightbox-long></p>
+    </figure>
+  </div>
+  <div class="cs-lightbox__bar">
+    {{ button("Previous image", type="secondary", onBrand=true, icon="arrow_back", iconPosition="only", ariaLabel="Previous image", attrs="data-lightbox-prev") }}
+    <p class="cs-lightbox__counter type-label" data-lightbox-counter role="status" aria-live="polite"></p>
+    {{ button("Next image", type="secondary", onBrand=true, icon="arrow_forward", iconPosition="only", ariaLabel="Next image", attrs="data-lightbox-next") }}
+  </div>
+</dialog>
+{% endmacro %}
+
+{# Stat strip. show is the on/off setting: false (or a page setting that is not set) prints nothing.
+   headingTag is h2 in the strip and h3 in an Outcome; idPrefix keeps ids unique; inline drops the tint and padding. #}
+{% macro statStrip(stats, show=true, headingTag="h2", idPrefix="impact", inline=false) %}
+{%- if show %}
+<section class="cs-stats{% if inline %} cs-stats--inline{% endif %}" aria-labelledby="{{ idPrefix }}-h">
+  <div class="cs-stats__inner">
+    <{{ headingTag }} class="cs-stats__heading type-label" id="{{ idPrefix }}-h">{{ stats.heading }}</{{ headingTag }}>
+    <dl class="cs-stats__list">
+      {%- for item in stats.items %}
+      <div class="cs-stat">
+        <dt class="cs-stat__label type-body">{{ item.label }}</dt>
+        <dd class="cs-stat__number type-stat">{{ item.number }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+    {%- if stats.footnote %}
+    <p class="cs-stats__footnote type-fine-print">{{ stats.footnote }}</p>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+{% endmacro %}

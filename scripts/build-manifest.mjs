@@ -20,6 +20,8 @@ const SHARED = [
   "src/assets/fonts",
   "src/assets/icons",
   "src/assets/js/theme.js",
+  "src/assets/js/carousel.js",
+  "src/assets/js/lightbox.js",
   "src/_includes/components.njk",
   "src/_includes/theme-toggle.njk",
   "src/_includes/theme-switch.njk",

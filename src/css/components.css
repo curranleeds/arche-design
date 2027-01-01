@@ -1163,3 +1163,57 @@ html:not(.js) .site-footer__theme { display: none; }
   }
   .error-content__text { grid-column: 5 / span 6; }
 }
+
+/* ---------- Image ----------
+   A picture cropped to a set ratio. 16:9 is the default; add a modifier for the others. */
+.image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.image--4-3 { aspect-ratio: 4 / 3; }
+.image--1-1 { aspect-ratio: 1 / 1; }
+.image--3-4 { aspect-ratio: 3 / 4; }
+.image--9-16 { aspect-ratio: 9 / 16; }
+
+/* ---------- Password gate ----------
+   A page layout built from the Form field, Button and Link: a heading, one password field, two actions
+   and a line that says how to get access. No top nav or footer. It lives here, not in case-study.css,
+   because a gate page does not load the case study styles. It is only a layout: the password check
+   belongs on a server, never in the page. */
+.gate {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--arche-space-base-64) var(--arche-page-pad) var(--arche-space-base-32);
+}
+.gate__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arche-space-base-32);
+  max-width: 867px;
+}
+.gate__heading { margin: 0; color: var(--arche-text-neutral-primary); text-wrap: balance; }
+.gate__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arche-space-base-24);
+  width: 100%;
+  max-width: 644px;
+}
+.gate__actions { display: flex; align-items: center; gap: var(--arche-space-base-24); }
+/* Access line, last in the form: the lead, then the address link 8px after it.
+   On a narrow screen the link wraps under the lead with no gap between the lines. */
+.gate__access {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--arche-space-fine-8);
+  margin: 0;
+  color: var(--arche-text-neutral-body);
+}
+@media (min-width: 768px) {
+  .gate { padding-top: var(--arche-space-base-96); padding-bottom: var(--arche-space-base-48); }
+  .gate__content { gap: var(--arche-space-base-40); }
+  .gate__form { gap: var(--arche-space-base-32); max-width: 524px; }
+}
+@media (min-width: 1024px) {
+  .gate { padding-top: var(--arche-space-base-128); padding-bottom: var(--arche-space-base-64); }
+  .gate__content { gap: var(--arche-space-base-48); }
+  .gate__form { max-width: 644px; }
+}

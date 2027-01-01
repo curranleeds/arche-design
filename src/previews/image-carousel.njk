@@ -1,0 +1,90 @@
+---
+layout: false
+title: "Image carousel preview"
+permalink: /previews/image-carousel/
+eleventyExcludeFromCollections: true
+---
+{% from "components.njk" import button, lightbox %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image carousel preview · Arche Design System</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      // Same saved Light or Dark choice as the docs pages, applied before first paint.
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/case-study.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <script src="/assets/js/carousel.js" defer></script>
+  </head>
+  <body class="preview-body">
+    <div>
+      <h1 class="visually-hidden">Image carousel preview</h1>
+      <div class="cs-split cs-split--carousel">
+    <div class="cs-carousel-layout">
+      <div class="cs-carousel-layout__text">
+        <div class="cs-split__label">
+          <h2 class="cs-split__name type-subhead">Section name</h2>
+          <p class="cs-split__statement type-h2">One sentence that states the point of this section.</p>
+        </div>
+        <div class="cs-copy type-body">
+          <p>Body text goes here. <strong>One sentence in bold marks the decision.</strong></p>
+          <p>A second paragraph, to show the spacing.</p>
+        </div>
+      </div>
+      <div class="cs-carousel" role="group" aria-roledescription="carousel" aria-label="example images" data-carousel>
+        <ul class="cs-carousel__track" role="list" tabindex="0" aria-label="Scrollable images, use arrow keys" data-carousel-track>
+          <li class="cs-carousel__slide"><figure class="cs-tile">
+          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Image 1 caption" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Image 1 caption">
+            <div class="placeholder-image"><p class="type-small">Image 1</p></div>
+            <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+          </button></div>
+          <figcaption class="cs-tile__caption type-small">Image 1 caption.</figcaption>
+        </figure></li>
+          <li class="cs-carousel__slide"><figure class="cs-tile">
+          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Image 2 caption" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Image 2 caption">
+            <div class="placeholder-image"><p class="type-small">Image 2</p></div>
+            <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+          </button></div>
+          <figcaption class="cs-tile__caption type-small">Image 2 caption.</figcaption>
+        </figure></li>
+          <li class="cs-carousel__slide"><figure class="cs-tile">
+          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Image 3 caption" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Image 3 caption">
+            <div class="placeholder-image"><p class="type-small">Image 3</p></div>
+            <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+          </button></div>
+          <figcaption class="cs-tile__caption type-small">Image 3 caption.</figcaption>
+        </figure></li>
+        </ul>
+        <div class="cs-carousel__bar">
+          <div class="cs-carousel__dots">
+            <button type="button" class="cs-carousel__dot" aria-label="Go to image 1" aria-current="true" data-carousel-dot></button>
+            <button type="button" class="cs-carousel__dot" aria-label="Go to image 2" data-carousel-dot></button>
+            <button type="button" class="cs-carousel__dot" aria-label="Go to image 3" data-carousel-dot></button>
+          </div>
+          <div class="cs-carousel__buttons">
+            {{ button("Previous image", type="secondary", icon="arrow_back", iconPosition="only", ariaLabel="Previous image", attrs="data-carousel-prev") }}
+            {{ button("Next image", type="secondary", icon="arrow_forward", iconPosition="only", ariaLabel="Next image", attrs="data-carousel-next") }}
+          </div>
+        </div>
+        <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
+      </div>
+    </div>
+  </div>
+    </div>
+{{ lightbox() }}
+<script src="/assets/js/lightbox.js" defer></script>
+  </body>
+</html>

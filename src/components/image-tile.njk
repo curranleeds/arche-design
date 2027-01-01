@@ -4,13 +4,14 @@ eyebrow: "Components"
 lead: "One picture that opens the image viewer, with an expand chip on top of it and a caption under it."
 permalink: /components/image-tile/
 ---
+{% from "components.njk" import lightbox %}
 <section aria-labelledby="demo-h">
   <h2 id="demo-h" class="type-h2">Image tile</h2>
   <p>The tile is a <code>&lt;figure&gt;</code>. A 16:9 picture sits inside one button that opens the <a href="/components/lightbox/">lightbox</a>. A 32px expand chip sits on the picture, 12px in from the bottom-right corner. The caption is under the picture, 16px away. The chip is a hint, not a second control: the whole picture is the button. The picture below is a placeholder.</p>
   {% demo "Image tile with a placeholder picture and caption", "block" %}
   <figure class="cs-tile" style="max-width:420px">
     <div class="cs-tile__frame">
-      <button type="button" class="cs-tile__open" aria-label="Enlarge image: Caption text">
+      <button type="button" class="cs-tile__open" aria-label="Enlarge image: Caption text" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Caption text">
         <div class="placeholder-image"><p class="type-small">Placeholder image, 16:9</p></div>
         <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
       </button>
@@ -65,3 +66,5 @@ permalink: /components/image-tile/
     <li>The chip is hidden from screen readers (<code>aria-hidden</code>), because it only repeats what the button says.</li>
   </ul>
 </section>
+{{ lightbox() }}
+<script src="/assets/js/lightbox.js" defer></script>

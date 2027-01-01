@@ -4,9 +4,28 @@ eyebrow: "Components"
 lead: "A full-screen viewer for the images on a case study: the picture, its caption, previous and next, and a counter."
 permalink: /components/lightbox/
 ---
+{% from "components.njk" import lightbox %}
 <section aria-labelledby="what-h">
   <h2 id="what-h" class="type-h2">Lightbox</h2>
-  <p>The lightbox opens when someone presses an <a href="/components/image-tile/">image tile</a>. It covers the screen with a dark scrim. The picture sits in the middle at 16:9 with its caption under it. A close button is at the top right. A bar along the bottom has the previous button, a counter and the next button. It moves through the whole gallery, big image first. It has no live demo on this page, because it is a modal that would cover the docs. Open any case study on the portfolio to see it.</p>
+  <p>The lightbox opens when someone presses an <a href="/components/image-tile/">image tile</a>. It covers the screen with a dark scrim. The picture sits in the middle at 16:9 with its caption under it. A close button is at the top right. A bar along the bottom has the previous button, a counter and the next button. It moves through the whole gallery, big image first. Press either picture below to open it. The pictures are placeholders.</p>
+  {% demo "Two pictures that open the viewer", "block" %}
+  <div style="display:flex;flex-wrap:wrap;gap:var(--arche-space-base-24)">
+    <figure class="cs-tile" style="flex:1 1 240px;max-width:320px;margin:0">
+      <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Picture 1 caption" data-gallery="lightbox-demo" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Picture 1 caption">
+        <div class="placeholder-image"><p class="type-small">Picture 1</p></div>
+        <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+      </button></div>
+      <figcaption class="cs-tile__caption type-small">Picture 1 caption.</figcaption>
+    </figure>
+    <figure class="cs-tile" style="flex:1 1 240px;max-width:320px;margin:0">
+      <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Picture 2 caption" data-gallery="lightbox-demo" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Picture 2 caption">
+        <div class="placeholder-image"><p class="type-small">Picture 2</p></div>
+        <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+      </button></div>
+      <figcaption class="cs-tile__caption type-small">Picture 2 caption.</figcaption>
+    </figure>
+  </div>
+  {% enddemo %}
 </section>
 <section aria-labelledby="size-h">
   <h2 id="size-h" class="type-h2">Size and spacing</h2>
@@ -46,8 +65,24 @@ permalink: /components/lightbox/
     <li>The dialog is named "Image viewer". The close, previous and next buttons are icon-only and have labels.</li>
     <li>The counter is a polite live region, so a screen reader hears the new position when the picture changes.</li>
     <li>The long description of a picture is in a visually hidden paragraph in the viewer.</li>
-    <li>The script that opens, closes and moves through the viewer lives in the portfolio. It is not part of Arche yet.</li>
+    <li>Focus returns to the picture that opened the viewer when it closes. Left and right arrow keys, and a swipe, move between pictures.</li>
   </ul>
+</section>
+<section aria-labelledby="wire-h">
+  <h2 id="wire-h" class="type-h2">Using it</h2>
+  <p>Load <code>case-study.css</code> and <code>/assets/js/lightbox.js</code> with <code>defer</code>, and put the <code>lightbox()</code> macro from <code>components.njk</code> once on the page. Each <code>cs-tile__open</code> button then needs these attributes.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Picture button attributes, scrollable">
+    <table class="docs-table type-small">
+      <thead><tr><th scope="col">Attribute</th><th scope="col">What it holds</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>data-gallery</code></th><td>A name. Buttons with the same name are one set.</td></tr>
+        <tr><th scope="row"><code>data-src</code></th><td>The picture to show large.</td></tr>
+        <tr><th scope="row"><code>data-alt</code>, <code>data-caption</code></th><td>The alternative text and the caption.</td></tr>
+        <tr><th scope="row"><code>data-kind</code></th><td><code>image</code>, or <code>gif</code> with <code>data-gif</code> and <code>data-poster</code>.</td></tr>
+        <tr><th scope="row">Optional</th><td><code>data-long</code> for a long description. <code>data-fit="contain"</code> with <code>data-ratio</code> for a portrait picture. <code>data-maxw</code> to stop a small picture being stretched.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 <section aria-labelledby="html-h">
   <h2 id="html-h" class="type-h2">The HTML</h2>
@@ -67,3 +102,5 @@ permalink: /components/lightbox/
   &lt;/div&gt;
 &lt;/dialog&gt;</code></pre>
 </section>
+{{ lightbox() }}
+<script src="/assets/js/lightbox.js" defer></script>

@@ -1,6 +1,6 @@
 {
   "name": "arche-design",
-  "version": "0.10.4",
+  "version": "0.11.0",
   "description": "Documentation site for the Arche Design System: tokens, type, color, and core components.",
   "private": false,
   "license": "MIT",
