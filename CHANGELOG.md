@@ -10,6 +10,21 @@ Arche uses three numbers: major.minor.patch, for example 0.2.1.
 - **Minor (0.3.0):** new tokens or components, or a changed token value (a visible change).
 - **While Arche is below 1.0:** a removed or renamed token, or a markup change a site must make, also bumps the minor version, and the changelog entry must say "Breaking:".
 
+## 0.11.0
+
+Added
+- Section with images: a section split with the text on the left and the images on the right. Two or more images make a peek carousel with dots and previous and next buttons; one image uses the same layout with no carousel (`.cs-carousel-layout`, `.cs-carousel`, `.cs-carousel--single` in `case-study.css`).
+- Carousel script, `src/assets/js/carousel.js`, now one of the files a site copies.
+- Image viewer script, `src/assets/js/lightbox.js`, and a `lightbox()` macro in `components.njk`. The viewer was already styled; now it opens.
+- Stat strip on/off setting: a `statStrip()` macro in `components.njk` with a `show` parameter.
+- Bold decision: one `<strong>` sentence in `.cs-copy` shows at weight 700.
+- Password gate layout (`.gate` and its parts, in `components.css`). It is a layout only: it does not check passwords.
+- Image: `.image` with 16:9, 4:3, 1:1, 3:4 and 9:16 ratios, in `components.css`.
+- Docs: pages for Image, Image carousel, Menu dropdown and Password gate. The Section split page covers the bold decision, and the Stat strip page covers turning the strip on or off.
+- The Section split page now leads with the layout that has images, and shows the text-only split second. The Image gallery page calls the gallery the older layout.
+- No token value changed, and no existing component changed its look.
+- A site that already has its own copy of these styles or scripts can delete them after updating. Remove your own viewer script before loading `lightbox.js`, or each picture gets two handlers.
+
 ## 0.10.4
 
 Fixed

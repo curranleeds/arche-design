@@ -1,0 +1,65 @@
+---
+title: "Menu dropdown"
+eyebrow: "Components"
+lead: "The docs header bar and the page menu that opens under it below 1024px."
+permalink: /components/menu-dropdown/
+---
+<section aria-labelledby="demo-h">
+  <h2 id="demo-h" class="type-h2">Menu dropdown</h2>
+  <p>Below 1024px this site has a header bar that shows the section and page you are on, and a Menu button. The button opens a panel with every page, grouped, made of <a href="/components/menu-item/">menu items</a>. From 1024px up the same links sit in a side nav. The frames are fixed widths, so each shows its own breakpoint on any screen.</p>
+  <figure class="preview-frame">
+    <div class="preview-frame__scroller" tabindex="0" role="region" aria-label="Menu dropdown closed, mobile width, scrollable">
+      <iframe src="/previews/menu-dropdown/" width="375" height="520" title="Menu dropdown closed, mobile width" loading="lazy"></iframe>
+    </div>
+    <figcaption class="preview-frame__caption type-small">Closed, mobile, 375px wide. Press Menu to open it.</figcaption>
+  </figure>
+  <figure class="preview-frame">
+    <div class="preview-frame__scroller" tabindex="0" role="region" aria-label="Menu dropdown open, mobile width, scrollable">
+      <iframe src="/previews/menu-dropdown-open/" width="375" height="620" title="Menu dropdown open, mobile width" loading="lazy"></iframe>
+    </div>
+    <figcaption class="preview-frame__caption type-small">Open, mobile: the panel is the full width of the screen.</figcaption>
+  </figure>
+  <figure class="preview-frame">
+    <div class="preview-frame__scroller" tabindex="0" role="region" aria-label="Menu dropdown open, tablet width, scrollable">
+      <iframe src="/previews/menu-dropdown-open/" width="768" height="620" title="Menu dropdown open, tablet width" loading="lazy"></iframe>
+    </div>
+    <figcaption class="preview-frame__caption type-small">Open, tablet, 768px wide: the panel is 400px wide, under the Menu button.</figcaption>
+  </figure>
+</section>
+<section aria-labelledby="parts-h">
+  <h2 id="parts-h" class="type-h2">Parts</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Menu dropdown parts, scrollable">
+    <table class="docs-table type-small">
+      <thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Header bar</th><td>The site name, the current section and page title, and the Menu button. It stays at the top.</td></tr>
+        <tr><th scope="row">Menu button</th><td>A secondary <a href="/components/button/">button</a> with a down arrow that turns up while the menu is open.</td></tr>
+        <tr><th scope="row">Panel</th><td>The count ("Page 2 of 6"), then each group with its heading and links. At most 70% of the screen high, and it scrolls inside itself.</td></tr>
+        <tr><th scope="row">Scrim</th><td>A dimmed layer over the page below the bar. Tapping it closes the menu.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The bar and panel are edged with <code>border/neutral/default</code>. That line is a divider, not the boundary of a control: it measures 1.61:1 in Light and 2.06:1 in Dark, which I accept.</p>
+</section>
+<section aria-labelledby="behavior-h">
+  <h2 id="behavior-h" class="type-h2">Behavior</h2>
+  <ul>
+    <li>The Menu button opens and closes the panel.</li>
+    <li>Escape closes it and puts focus back on the Menu button.</li>
+    <li>Tabbing past the last link, or back past the Menu button, closes it, so focus is never hidden behind the panel.</li>
+    <li>After you choose a page, focus moves to that page’s heading.</li>
+    <li>Without JavaScript there is no button, and the links are a plain list in the page.</li>
+  </ul>
+</section>
+<section aria-labelledby="a11y-h">
+  <h2 id="a11y-h" class="type-h2">Accessibility</h2>
+  <ul>
+    <li>The Menu button says whether the panel is open (<code>aria-expanded</code>) and which element it controls.</li>
+    <li>The panel is a <code>nav</code> landmark with real links. It is not an ARIA menu, so Tab moves through it as it does through any list of links.</li>
+    <li>The current page has <code>aria-current="page"</code> and a bar on its left edge.</li>
+  </ul>
+</section>
+<section aria-labelledby="code-h">
+  <h2 id="code-h" class="type-h2">Where it lives</h2>
+  <p>The dropdown is part of this docs site: its styles are in <code>docs.css</code> and its script in <code>docs.js</code>. Those are not files a site copies from Arche. For the full-screen menu that sites use, see <a href="/components/menu-overlay/">Menu overlay</a>.</p>
+</section>

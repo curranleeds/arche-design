@@ -1,0 +1,61 @@
+---
+title: "Image"
+eyebrow: "Components"
+lead: "A picture cropped to one of five ratios."
+permalink: /components/image/
+---
+<section aria-labelledby="demo-h">
+  <h2 id="demo-h" class="type-h2">Image</h2>
+  <p>An image fills the width it is given and is cropped to its ratio. It has no border, no rounded corners and no behavior of its own. To let a picture open large, use the <a href="/components/image-tile/">image tile</a>.</p>
+  {% demo "16:9 image" %}
+  <img class="image" src="/assets/placeholder.svg" alt="" width="1600" height="900">
+  {% enddemo %}
+  {% demo "4:3 image" %}
+  <img class="image image--4-3" src="/assets/placeholder.svg" alt="" width="1600" height="900" style="max-width:420px">
+  {% enddemo %}
+  {% demo "1:1 image" %}
+  <img class="image image--1-1" src="/assets/placeholder.svg" alt="" width="1600" height="900" style="max-width:280px">
+  {% enddemo %}
+  {% demo "3:4 image" %}
+  <img class="image image--3-4" src="/assets/placeholder.svg" alt="" width="1600" height="900" style="max-width:280px">
+  {% enddemo %}
+  {% demo "9:16 image" %}
+  <img class="image image--9-16" src="/assets/placeholder.svg" alt="" width="1600" height="900" style="max-width:220px">
+  {% enddemo %}
+</section>
+<section aria-labelledby="ratio-h">
+  <h2 id="ratio-h" class="type-h2">Ratios</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Image ratios, scrollable">
+    <table class="docs-table type-small">
+      <thead><tr><th scope="col">Ratio</th><th scope="col">Class</th><th scope="col">Good for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">16:9</th><td><code>image</code></td><td>Case study pictures, heroes and tiles. The default.</td></tr>
+        <tr><th scope="row">4:3</th><td><code>image image--4-3</code></td><td>Screens and photos that need more height.</td></tr>
+        <tr><th scope="row">1:1</th><td><code>image image--1-1</code></td><td>Portraits and thumbnails.</td></tr>
+        <tr><th scope="row">3:4</th><td><code>image image--3-4</code></td><td>Tall screens, such as a tablet.</td></tr>
+        <tr><th scope="row">9:16</th><td><code>image image--9-16</code></td><td>Phone screens.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section aria-labelledby="use-h">
+  <h2 id="use-h" class="type-h2">Using images</h2>
+  <div class="rules">
+    <div class="rule"><h3 class="type-h3">Do</h3><ul>
+      <li>Pick the ratio closest to the picture, so little is cropped away.</li>
+      <li>Set <code>width</code> and <code>height</code> on the <code>&lt;img&gt;</code>, so the page holds the space while the picture loads.</li>
+      <li>Write alt text that says what the picture shows.</li>
+    </ul></div>
+    <div class="rule"><h3 class="type-h3">Don't</h3><ul>
+      <li>Stretch a picture to fit a ratio. The crop keeps its proportions.</li>
+      <li>Crop away text or controls that the reader needs. Choose another ratio, or show the whole picture with the image tile’s contain fit.</li>
+    </ul></div>
+  </div>
+</section>
+<section aria-labelledby="a11y-h">
+  <h2 id="a11y-h" class="type-h2">Accessibility</h2>
+  <ul>
+    <li>Every image has an <code>alt</code> attribute. If the picture only decorates, leave it empty (<code>alt=""</code>) so screen readers skip it, as these placeholders do.</li>
+    <li>Do not put words in a picture when real text would do. Text in a picture does not resize or reflow.</li>
+  </ul>
+</section>

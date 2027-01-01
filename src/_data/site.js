@@ -5,6 +5,6 @@ module.exports = {
   url: "https://arche.curranleeds.com",
   author: "Curran Leeds",
   portfolio: "https://curranleeds.com",
-  version: "0.10.4",
-  updated: "November 2026",
+  version: "0.11.0",
+  updated: "December 2026",
 };

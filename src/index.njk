@@ -71,11 +71,11 @@ description: "Documentation for the Arche Design System: the tokens, type, color
 <section aria-labelledby="built-h">
   <h2 id="built-h" class="type-h2">How it is built</h2>
   <p>The token values live in a Figma file with three variable collections: Primitives (raw colors), Spacing, and Tokens (role names that point at a primitive, with five color modes, each in Light and Dark). A script turns an export of those variables into <code>tokens.css</code>. Components are plain HTML and CSS that read only from that file.</p>
-  <p>Nothing here needs a framework to use. Copy the HTML from any component page, include the three stylesheets, and it works.</p>
+  <p>Nothing here needs a framework to use. Copy the HTML from any component page, include the three stylesheets, and it works. The image carousel and the image viewer each need one small script, <code>carousel.js</code> and <code>lightbox.js</code>.</p>
   <p>I keep Arche in two places. The token values (colors, spacing, type) start in the Figma file and reach the code through an export. Components, layouts and color use start in the code, and the Figma file follows. Every change to a component, layout or color use gets a line in the changelog and an entry in these docs, and I add it to a running list so the Figma file can catch up.</p>
 </section>
 
 <section aria-labelledby="status-h">
   <h2 id="status-h" class="type-h2">Status</h2>
-  <p>Version {{ site.version }}. Foundations and Canon are documented. The four other color modes have pages too, but they are explorations. Twenty-nine component pages are documented so far. Together they cover 32 of the 34 components in Figma, each with a spec there. Four pages cover more than one component: Theme controls, Jump nav, Image tile and Image gallery. Two components have no page yet: Image and Menu dropdown. Two pages have no component of their own: Disclaimer, which is not in Figma, and More case studies, which shows the List row. Components are not packaged for install yet.</p>
+  <p>Version {{ site.version }}. Foundations and Canon are documented. The four other color modes have pages too, but they are explorations. Thirty-three component pages are documented so far. Together they cover all 34 components in Figma. Four pages cover more than one component: Theme controls, Jump nav, Image tile and Image gallery. Four pages have no component of their own: Disclaimer and Image carousel, which are not in Figma yet; More case studies, which shows the List row; and Password gate, a layout built from other components. Components are not packaged for install yet.</p>
 </section>

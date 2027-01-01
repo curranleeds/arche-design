@@ -1,0 +1,61 @@
+---
+layout: false
+title: "Single image preview"
+permalink: /previews/image-single/
+eleventyExcludeFromCollections: true
+---
+{% from "components.njk" import button, lightbox %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Single image preview · Arche Design System</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      // Same saved Light or Dark choice as the docs pages, applied before first paint.
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/case-study.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+  </head>
+  <body class="preview-body">
+    <div>
+      <h1 class="visually-hidden">Single image preview</h1>
+      <div class="cs-split cs-split--carousel">
+    <div class="cs-carousel-layout">
+      <div class="cs-carousel-layout__text">
+        <div class="cs-split__label">
+          <h2 class="cs-split__name type-subhead">Section name</h2>
+          <p class="cs-split__statement type-h2">One sentence that states the point of this section.</p>
+        </div>
+        <div class="cs-copy type-body">
+          <p>Body text goes here. <strong>One sentence in bold marks the decision.</strong></p>
+          <p>A second paragraph, to show the spacing.</p>
+        </div>
+      </div>
+      <div class="cs-carousel cs-carousel--single">
+        <figure class="cs-tile">
+          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Image 1 caption" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Image 1 caption">
+            <div class="placeholder-image"><p class="type-small">Image 1</p></div>
+            <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+          </button></div>
+          <figcaption class="cs-tile__caption type-small">Image 1 caption.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+    </div>
+{{ lightbox() }}
+<script src="/assets/js/lightbox.js" defer></script>
+  </body>
+</html>

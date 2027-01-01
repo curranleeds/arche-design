@@ -1,0 +1,164 @@
+---
+title: "Image carousel"
+eyebrow: "Components"
+lead: "A section with its text on the left and its images on the right, one at a time with the next one peeking in."
+permalink: /components/image-carousel/
+---
+{% from "components.njk" import lightbox %}
+{% from "components.njk" import button %}
+<script src="/assets/js/carousel.js" defer></script>
+<section aria-labelledby="demo-h">
+  <h2 id="demo-h" class="type-h2">Image carousel</h2>
+  <p>This is a layout for a <a href="/components/section-split/">section split</a> with pictures. The label, statement and body are stacked in one column, and the <a href="/components/image-tile/">image tiles</a> sit beside them. With two or more images they form a carousel: one scrolling row where the next picture shows at the edge, with dots and previous and next buttons under it. The pictures below are placeholders.</p>
+  {% demo "Section with three images in a carousel. The last button and dot states update as you move.", "block" %}
+  <section class="cs-split cs-split--carousel" aria-labelledby="carousel-demo-h">
+    <div class="cs-carousel-layout">
+      <div class="cs-carousel-layout__text">
+        <div class="cs-split__label">
+          <h3 class="cs-split__name type-subhead" id="carousel-demo-h">Section with a carousel</h3>
+          <p class="cs-split__statement type-h2">One sentence that states the point of this section.</p>
+        </div>
+        <div class="cs-copy type-body">
+          <p>Body text goes here. <strong>One sentence in bold marks the decision.</strong></p>
+          <p>A second paragraph, to show the spacing.</p>
+        </div>
+      </div>
+      <div class="cs-carousel" role="group" aria-roledescription="carousel" aria-label="carousel-demo images" data-carousel>
+        <ul class="cs-carousel__track" role="list" tabindex="0" aria-label="Scrollable images, use arrow keys" data-carousel-track>
+          <li class="cs-carousel__slide"><figure class="cs-tile">
+          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Image 1 caption" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Image 1 caption">
+            <div class="placeholder-image"><p class="type-small">Image 1</p></div>
+            <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+          </button></div>
+          <figcaption class="cs-tile__caption type-small">Image 1 caption.</figcaption>
+        </figure></li>
+          <li class="cs-carousel__slide"><figure class="cs-tile">
+          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Image 2 caption" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Image 2 caption">
+            <div class="placeholder-image"><p class="type-small">Image 2</p></div>
+            <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+          </button></div>
+          <figcaption class="cs-tile__caption type-small">Image 2 caption.</figcaption>
+        </figure></li>
+          <li class="cs-carousel__slide"><figure class="cs-tile">
+          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Image 3 caption" data-gallery="demo-1" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Image 3 caption">
+            <div class="placeholder-image"><p class="type-small">Image 3</p></div>
+            <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+          </button></div>
+          <figcaption class="cs-tile__caption type-small">Image 3 caption.</figcaption>
+        </figure></li>
+        </ul>
+        <div class="cs-carousel__bar">
+          <div class="cs-carousel__dots">
+            <button type="button" class="cs-carousel__dot" aria-label="Go to image 1" aria-current="true" data-carousel-dot></button>
+            <button type="button" class="cs-carousel__dot" aria-label="Go to image 2" data-carousel-dot></button>
+            <button type="button" class="cs-carousel__dot" aria-label="Go to image 3" data-carousel-dot></button>
+          </div>
+          <div class="cs-carousel__buttons">
+            {{ button("Previous image", type="secondary", icon="arrow_back", iconPosition="only", ariaLabel="Previous image", attrs="data-carousel-prev") }}
+            {{ button("Next image", type="secondary", icon="arrow_forward", iconPosition="only", ariaLabel="Next image", attrs="data-carousel-next") }}
+          </div>
+        </div>
+        <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
+      </div>
+    </div>
+  </section>
+  {% enddemo %}
+</section>
+<section aria-labelledby="single-h">
+  <h2 id="single-h" class="type-h2">One image</h2>
+  <p>With one image, the layout stays the same and the carousel parts go away. The picture fills its column, and there is nothing to scroll, so no script is needed. Add the class <code>cs-carousel--single</code>.</p>
+  {% demo "The same layout with one image: no dots, buttons or scrolling", "block" %}
+  <section class="cs-split cs-split--tint cs-split--carousel" aria-labelledby="single-demo-h">
+    <div class="cs-carousel-layout">
+      <div class="cs-carousel-layout__text">
+        <div class="cs-split__label">
+          <h3 class="cs-split__name type-subhead" id="single-demo-h">Section with one image</h3>
+          <p class="cs-split__statement type-h2">One sentence that states the point of this section.</p>
+        </div>
+        <div class="cs-copy type-body">
+          <p>Body text goes here. <strong>One sentence in bold marks the decision.</strong></p>
+          <p>A second paragraph, to show the spacing.</p>
+        </div>
+      </div>
+      <div class="cs-carousel cs-carousel--single">
+        <figure class="cs-tile">
+          <div class="cs-tile__frame"><button type="button" class="cs-tile__open" aria-label="Enlarge image: Image 1 caption" data-gallery="demo-2" data-kind="image" data-src="/assets/placeholder.svg" data-alt="Placeholder picture" data-caption="Image 1 caption">
+            <div class="placeholder-image"><p class="type-small">Image 1</p></div>
+            <span class="cs-chip" aria-hidden="true">{% icon "open_in_full" %}</span>
+          </button></div>
+          <figcaption class="cs-tile__caption type-small">Image 1 caption.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  {% enddemo %}
+</section>
+<section aria-labelledby="bp-h">
+  <h2 id="bp-h" class="type-h2">Layout by breakpoint</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Image carousel layout by breakpoint, scrollable">
+    <table class="docs-table type-small">
+      <thead><tr><th scope="col">Breakpoint</th><th scope="col">Layout</th><th scope="col">Gap between text and images</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mobile</th><td>Text, then images. The track runs to the right screen edge.</td><td>32px</td></tr>
+        <tr><th scope="row">Tablet (768px up)</th><td>Text, then images. The text column is at most 40rem wide.</td><td>48px</td></tr>
+        <tr><th scope="row">Desktop (1024px up)</th><td>Text on columns 1 to 4, images on columns 5 to 12.</td><td>24px between columns</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each slide is 86% of the track, so the next one peeks in by the rest. Slides are 12px apart. The bar under the track is 24px below it, with dots on the left and the buttons on the right.</p>
+  <figure class="preview-frame">
+    <div class="preview-frame__scroller" tabindex="0" role="region" aria-label="Image carousel at mobile width, scrollable">
+      <iframe src="/previews/image-carousel/" width="375" height="760" title="Image carousel at mobile width" loading="lazy"></iframe>
+    </div>
+    <figcaption class="preview-frame__caption type-small">Mobile, 375px wide.</figcaption>
+  </figure>
+  <figure class="preview-frame">
+    <div class="preview-frame__scroller" tabindex="0" role="region" aria-label="Image carousel at tablet width, scrollable">
+      <iframe src="/previews/image-carousel/" width="768" height="900" title="Image carousel at tablet width" loading="lazy"></iframe>
+    </div>
+    <figcaption class="preview-frame__caption type-small">Tablet, 768px wide.</figcaption>
+  </figure>
+  <figure class="preview-frame">
+    <div class="preview-frame__scroller" tabindex="0" role="region" aria-label="Image carousel at desktop width, scrollable">
+      <iframe src="/previews/image-carousel/" width="1280" height="640" title="Image carousel at desktop width" loading="lazy"></iframe>
+    </div>
+    <figcaption class="preview-frame__caption type-small">Desktop, 1280px wide. Scroll the frame sideways on a narrow screen.</figcaption>
+  </figure>
+</section>
+<section aria-labelledby="behavior-h">
+  <h2 id="behavior-h" class="type-h2">Behavior</h2>
+  <ul>
+    <li>Swiping, a trackpad and the scroll keys move the track, and each slide snaps into place.</li>
+    <li>The previous and next buttons move one slide. So do the left and right arrow keys when the track has focus. Home and End jump to the first and last slide.</li>
+    <li>A dot jumps to its slide. The current dot is filled and larger than the others, so it does not rely on color.</li>
+    <li>At the first and last slide, the button that cannot move is marked <code>aria-disabled</code>. It stays focusable, so keyboard focus is not lost.</li>
+    <li>If the visitor has asked for reduced motion, the track jumps instead of gliding.</li>
+  </ul>
+</section>
+<section aria-labelledby="code-h">
+  <h2 id="code-h" class="type-h2">Using it</h2>
+  <p>Load <code>case-study.css</code> and, for two or more images, <code>/assets/js/carousel.js</code> with <code>defer</code>. The script finds every element marked <code>data-carousel</code>. Without JavaScript the track still scrolls, but the dots and buttons do nothing. To let the pictures open large, add the <a href="/components/lightbox/">lightbox</a>.</p>
+  <div class="rules">
+    <div class="rule"><h3 class="type-h3">Do</h3><ul>
+      <li>Put the most important picture first.</li>
+      <li>Give each tile a caption that says what it shows.</li>
+      <li>Give the carousel its own label, such as the section name followed by "images".</li>
+    </ul></div>
+    <div class="rule"><h3 class="type-h3">Don't</h3><ul>
+      <li>Use a carousel for one image. Use the single version.</li>
+      <li>Put something the reader must not miss on a later slide.</li>
+      <li>Move the slides on a timer.</li>
+    </ul></div>
+  </div>
+</section>
+<section aria-labelledby="a11y-h">
+  <h2 id="a11y-h" class="type-h2">Accessibility</h2>
+  <ul>
+    <li>The carousel is a group described as a carousel and named for its images.</li>
+    <li>The track is a list that can take keyboard focus, with a 2px focus ring.</li>
+    <li>Each dot is a real button with a 24px target and a label such as "Go to image 2".</li>
+    <li>A hidden status line says "Image 2 of 3" once the track comes to rest.</li>
+  </ul>
+</section>
+{{ lightbox() }}
+<script src="/assets/js/lightbox.js" defer></script>

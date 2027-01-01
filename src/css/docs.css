@@ -297,3 +297,6 @@ body {
 .preview-frame__scroller:focus-visible { outline: var(--arche-focus-ring-width) solid var(--arche-border-focus-ring); outline-offset: var(--arche-focus-ring-offset); }
 .preview-frame iframe { display: block; max-width: none; border: 0; background: var(--arche-surface-neutral-base); }
 .preview-frame__caption { margin-top: var(--arche-space-fine-8); color: var(--arche-text-neutral-secondary); }
+
+/* The docs paragraph rule would move the counter in the image viewer. */
+.docs-content .cs-lightbox p { margin: 0; max-width: none; }
